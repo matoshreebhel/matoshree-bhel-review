@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matoshri Bhel | Review Assistant</title>
+<style>
+:root{--green:#155b39;--gold:#d6a72d;--cream:#fffdf7}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f7f2df,#fff);font-family:Arial,sans-serif;color:#183528}
+.wrap{max-width:520px;margin:24px auto;padding:18px}.card{background:white;border:1px solid #eadfbf;border-radius:24px;padding:25px;box-shadow:0 12px 35px #23432a18;text-align:center}
+.logo{width:108px;height:108px;border-radius:50%;object-fit:contain;background:#fff;margin:0 auto 10px}
+h1{margin:6px 0;color:var(--green);font-size:30px}.sub{color:#66756c;margin:0 0 22px}
+label{display:block;text-align:left;font-weight:700;margin:16px 0 8px}
+textarea,select{width:100%;border:1px solid #d8dfd8;border-radius:13px;padding:14px;font-size:16px;background:#fff; color:#21382c}
+textarea{min-height:120px;resize:vertical}
+button{width:100%;border:0;border-radius:13px;padding:15px;font-weight:700;font-size:16px;margin-top:13px;cursor:pointer}
+.primary{background:var(--green);color:#fff}.secondary{background:#f3e8c7;color:#4a3b12}
+.output{display:none;text-align:left;background:#f8faf7;border:1px solid #dbe6dc;border-radius:13px;padding:15px;margin-top:15px;white-space:pre-wrap;line-height:1.5}
+.note{font-size:12px;color:#78857d;line-height:1.5;margin-top:17px}
+</style></head>
+<body><main class="wrap"><section class="card">
+<img class="logo" src="matoshri-logo.png" alt="Matoshri Bhel logo" onerror="this.style.display='none'">
+<h1>Matoshri Bhel</h1><p class="sub">Share your experience with us</p>
+<label for="experience">What did you enjoy at Matoshri Bhel?</label>
+<textarea id="experience" placeholder="Example: I enjoyed the pani puri, fresh taste and friendly service."></textarea>
+<label for="tone">Review style</label>
+<select id="tone"><option value="warm">Warm & natural</option><option value="short">Short & simple</option><option value="detailed">Detailed</option></select>
+<button class="primary" onclick="makeReview()">Create my English review</button>
+<div id="output" class="output"></div>
+<button id="copy" class="secondary" style="display:none" onclick="copyReview()">Copy review</button>
+<button class="primary" onclick="window.open('https://search.google.com/local/writereview?placeid=ChIJEbUU5ui5wjsRG2uLueryLTA','_blank')">Continue to Google Review</button>
+<p class="note">Your review should reflect your genuine experience. Please edit it in your own words before posting. Your rating and posting are always your choice.</p>
+</section></main>
+<script>
+let current='';
+function makeReview(){
+ const raw=document.getElementById('experience').value.trim();
+ if(!raw){alert('Please share a few words about your experience.');return;}
+ const clean=raw.replace(/\s+/g,' ').replace(/[.!?]+$/,'');
+ const tone=document.getElementById('tone').value;
+ let review='';
+ if(tone==='short') review=`I had a good experience at Matoshri Bhel. ${clean}. I would be happy to visit again.`;
+ else if(tone==='detailed') review=`I had a lovely experience at Matoshri Bhel. ${clean}. The visit was enjoyable, and I appreciate the effort put into the food and service. I look forward to visiting again.`;
+ else review=`I had a great experience at Matoshri Bhel! ${clean}. Thank you for the lovely experience. I look forward to visiting again!`;
+ current=review; const box=document.getElementById('output');box.textContent=review;box.style.display='block';document.getElementById('copy').style.display='block';
+}
+async function copyReview(){try{await navigator.clipboard.writeText(current);alert('Review copied. Paste it into Google and edit if needed.');}catch(e){alert(current);}}
+</script></body></html>
